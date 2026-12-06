@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HIYORI TERASU（ひよりテラス）｜ペットと行きたい場所・暮らしの情報ポータル</title>
-  <meta name="description" content="ペットと暮らす毎日を、もっと豊かに。ペット同伴カフェ・宿泊施設・ドッグラン・ペットサロン・暮らしの情報をエリアや目的から探せる情報ポータルサイト「HIYORI TERASU」。">
+  <meta name="description" content="ペットと暮らす毎日を、もっと豊かに。ペット同伴カフェ・宿泊施設・ドッグラン・ペットサロン・暮らしの情報をエリアや目的から探せる情報ポータルサイト「HIYORI TERASU」（運営：ここから）。">
   <style>
     :root {
       --color-primary: #355E4B;
@@ -32,7 +32,7 @@
       --radius-full: 9999px;
       --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       --max-width: 1160px;
-      --header-height: 72px;
+      --header-height: 74px;
     }
 
     *, *::before, *::after {
@@ -96,16 +96,49 @@
       padding: 0 20px;
     }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+    /* ========================
+       Top Announcement Bar
+    ======================== */
+    .top-bar {
+      background: var(--color-primary-dark);
+      color: #E7F0EB;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      padding: 7px 0;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .top-bar-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-bar-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #9AD0B3;
+      flex-shrink: 0;
+    }
+
+    .top-bar-link {
+      color: #CBE3D6;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color var(--transition);
+    }
+
+    .top-bar-link:hover {
+      color: #FFFFFF;
     }
 
     /* ========================
@@ -116,7 +149,7 @@
       top: 0;
       z-index: 100;
       height: var(--header-height);
-      background: rgba(250, 249, 246, 0.94);
+      background: rgba(250, 249, 246, 0.95);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--color-border);
@@ -133,7 +166,7 @@
     .brand-logo {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       flex-shrink: 0;
     }
 
@@ -141,7 +174,7 @@
       display: inline-flex;
       align-items: flex-end;
       gap: 2px;
-      height: 32px;
+      height: 34px;
     }
 
     .brand-silhouettes-header svg {
@@ -160,15 +193,16 @@
     }
 
     .brand-name {
-      font-size: 1.1rem;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Georgia", serif;
+      font-size: 1.18rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       color: var(--color-primary-dark);
     }
 
     .brand-sub {
       font-size: 0.65rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       color: var(--color-text-muted);
       margin-top: 2px;
     }
@@ -176,27 +210,38 @@
     .desktop-nav {
       display: none;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
     }
 
     .nav-link {
-      display: flex;
-      flex-direction: column;
+      display: inline-flex;
       align-items: center;
-      padding: 6px 2px;
+      gap: 7px;
+      padding: 8px 4px;
       position: relative;
       transition: color var(--transition);
     }
 
+    .nav-icon {
+      color: var(--color-primary-light);
+      flex-shrink: 0;
+    }
+
+    .nav-link-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
     .nav-link-en {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--color-text);
     }
 
     .nav-link-ja {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       color: var(--color-text-muted);
     }
 
@@ -213,7 +258,8 @@
       transition: transform var(--transition);
     }
 
-    .nav-link:hover .nav-link-en {
+    .nav-link:hover .nav-link-en,
+    .nav-link:hover .nav-icon {
       color: var(--color-primary);
     }
 
@@ -252,7 +298,7 @@
       align-items: center;
       gap: 6px;
       height: 40px;
-      padding: 0 16px;
+      padding: 0 18px;
       border-radius: var(--radius-full);
       background: var(--color-primary);
       color: #FFFFFF;
@@ -326,32 +372,27 @@
     }
 
     /* ========================
-       Hero & Search Portal
+       Hero (White + Dog & Cat Collage)
     ======================== */
     .hero {
       position: relative;
-      padding: 32px 0 44px;
-      background: linear-gradient(180deg, #E8F0EB 0%, #F4F6F3 52%, var(--color-bg) 100%);
+      padding: 36px 0 48px;
+      background: linear-gradient(180deg, #F6F8F6 0%, var(--color-bg) 100%);
+      border-bottom: 1px solid var(--color-border);
       overflow: hidden;
     }
 
-    .hero-visual-banner {
-      position: relative;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      background: linear-gradient(135deg, #2D5241 0%, #3F6D57 48%, #638D77 100%);
-      color: #FFFFFF;
-      padding: 36px 24px 40px;
-      box-shadow: var(--shadow-md);
-      isolation: isolate;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
     }
 
-    .hero-bg-art {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      opacity: 0.24;
-      pointer-events: none;
+    .hero-copy-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
     }
 
     .hero-badge-row {
@@ -368,34 +409,137 @@
       gap: 6px;
       padding: 5px 12px;
       border-radius: var(--radius-full);
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: var(--color-accent-soft);
+      border: 1px solid #CFE0D6;
+      color: var(--color-primary-dark);
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.04em;
     }
 
+    .hero-pill-outline {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-strong);
+      color: var(--color-text-muted);
+      font-weight: 600;
+    }
+
     .hero-title {
-      margin: 0 0 12px;
-      font-size: clamp(1.65rem, 4.5vw, 2.55rem);
+      margin: 0 0 14px;
+      font-size: clamp(1.75rem, 4.4vw, 2.6rem);
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.32;
       letter-spacing: 0.02em;
+      color: var(--color-primary-dark);
+    }
+
+    .hero-title-accent {
+      color: var(--color-primary);
+      background: linear-gradient(transparent 72%, #D7E8DE 72%);
+      padding: 0 2px;
     }
 
     .hero-lead {
-      margin: 0;
-      max-width: 620px;
-      font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.9);
-      line-height: 1.75;
+      margin: 0 0 20px;
+      max-width: 540px;
+      font-size: 0.94rem;
+      color: var(--color-text-muted);
+      line-height: 1.8;
     }
 
-    /* バナーと検索スペースを明確に分離 */
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--color-text);
+      font-weight: 600;
+    }
+
+    .hero-highlight-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-highlight-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-primary);
+    }
+
+    /* 犬と猫の3枚組ビジュアルコラージュ */
+    .hero-collage {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      min-height: 270px;
+    }
+
+    .collage-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .collage-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .collage-card-main {
+      grid-row: 1 / 3;
+      min-height: 270px;
+    }
+
+    .collage-card-sub {
+      min-height: 129px;
+    }
+
+    .collage-card img,
+    .collage-card svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .collage-caption {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .collage-caption small {
+      font-weight: 600;
+      color: var(--color-text-muted);
+      font-size: 0.68rem;
+    }
+
+    /* 検索パネル（余白をしっかり確保して分離） */
     .search-box-wrap {
       position: relative;
       z-index: 10;
-      margin: 24px auto 0;
+      margin: 28px auto 0;
       width: 100%;
     }
 
@@ -1098,7 +1242,7 @@
     }
 
     /* ========================
-       Partner / Business CTA (Future Monetization)
+       Partner / Business CTA
     ======================== */
     .partner-banner {
       background: linear-gradient(135deg, #2D5241 0%, #3E6A56 100%);
@@ -1160,17 +1304,25 @@
     }
 
     .footer-brand-name {
-      font-size: 1.25rem;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Georgia", serif;
+      font-size: 1.3rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       color: #FFFFFF;
       margin: 0 0 6px;
     }
 
     .footer-tagline {
-      margin: 0 0 18px;
+      margin: 0 0 10px;
       font-size: 0.86rem;
       color: #B6C5BD;
+    }
+
+    .footer-operator {
+      margin: 0 0 18px;
+      font-size: 0.8rem;
+      color: #DCE5E0;
+      font-weight: 600;
     }
 
     .footer-brand-extras {
@@ -1446,7 +1598,6 @@
       100% { opacity: 0; transform: translate(-50%, -120%) scale(0.95) rotate(10deg); }
     }
 
-    /* Reveal animation */
     .reveal {
       opacity: 0;
       transform: translateY(14px);
@@ -1492,11 +1643,24 @@
       .menu-toggle {
         display: none;
       }
-      .hero-visual-banner {
-        padding: 52px 48px 54px;
+      .hero {
+        padding: 44px 0 54px;
+      }
+      .hero-grid {
+        grid-template-columns: 1.05fr 1fr;
+        gap: 36px;
+      }
+      .hero-collage {
+        min-height: 310px;
+      }
+      .collage-card-main {
+        min-height: 310px;
+      }
+      .collage-card-sub {
+        min-height: 149px;
       }
       .search-box-wrap {
-        margin-top: 28px;
+        margin-top: 34px;
       }
       .search-panel {
         padding: 26px 28px;
@@ -1532,7 +1696,7 @@
 
   <!-- Reusable SVG Symbols (Silhouettes & Icons) -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
-    <!-- 犬：らっきー（雌のラブラドールレトリバー・座った後ろ姿・丸みのある頭と自然な垂れ耳・太めの尻尾） -->
+    <!-- 犬：らっきー（雌のラブラドールレトリバー・座った後ろ姿） -->
     <symbol id="silhouette-lucky" viewBox="0 0 84 86">
       <path d="M41.5 10.5
                C48.8 10.5 54.4 14.8 55.6 20.6
@@ -1557,7 +1721,7 @@
                C28.4 14.8 34.1 10.5 41.5 10.5 Z" />
     </symbol>
 
-    <!-- 猫：まお（座った後ろ姿・尖った耳・丸みのある胴体・右へ優雅に伸びる尻尾） -->
+    <!-- 猫：まお（座った後ろ姿） -->
     <symbol id="silhouette-mao" viewBox="0 0 70 72">
       <path d="M22.8 11.2
                C24.8 12.1 27.6 15.2 29.5 18.0
@@ -1585,7 +1749,7 @@
                C20.3 11.6 21.4 10.6 22.8 11.2 Z" />
     </symbol>
 
-    <!-- 猫：とら（座った後ろ姿・左へ優しくカーブする尻尾・やや丸みのあるシルエット） -->
+    <!-- 猫：とら（座った後ろ姿） -->
     <symbol id="silhouette-tora" viewBox="0 0 70 72">
       <path d="M47.2 12.2
                C45.2 13.1 42.4 16.1 40.5 18.8
@@ -1613,24 +1777,27 @@
                C49.7 12.6 48.6 11.6 47.2 12.2 Z" />
     </symbol>
 
-    <!-- 検索アイコン -->
+    <!-- ナビ用アイコン -->
+    <symbol id="icon-travel" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/>
+    </symbol>
+    <symbol id="icon-salon" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2L12 3z"/>
+    </symbol>
+    <symbol id="icon-media" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5zM8 7h8M8 11h8M8 15h5"/>
+    </symbol>
     <symbol id="icon-search" viewBox="0 0 24 24">
       <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm10 2-4.35-4.35"/>
     </symbol>
-
-    <!-- ピンアイコン -->
     <symbol id="icon-pin" viewBox="0 0 24 24">
       <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-11a6 6 0 1 1 12 0c0 5.314-6 11-6 11zm0-8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
     </symbol>
-
-    <!-- Instagramアイコン -->
     <symbol id="icon-instagram" viewBox="0 0 24 24">
       <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
       <circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/>
       <circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/>
     </symbol>
-
-    <!-- 肉球アイコン（クリック演出用） -->
     <symbol id="icon-paw" viewBox="0 0 32 32">
       <circle cx="9.5" cy="11.5" r="2.7"/>
       <circle cx="15.8" cy="8.5" r="2.7"/>
@@ -1640,12 +1807,23 @@
     </symbol>
   </svg>
 
+  <!-- お知らせ帯 -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span class="top-bar-text">
+        <span class="top-bar-dot" aria-hidden="true"></span>
+        熊本・九州エリアから全国へ順次拡大中｜犬と猫のお出かけ・暮らし情報ポータル
+      </span>
+      <button type="button" class="top-bar-link" id="topBarPartnerBtn">施設掲載のご相談（無料）→</button>
+    </div>
+  </div>
+
   <!-- ① ヘッダー -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-logo" aria-label="HIYORI TERASU トップへ">
         <span class="brand-silhouettes-header" aria-hidden="true">
-          <svg width="31" height="32"><use href="#silhouette-lucky"/></svg>
+          <svg width="32" height="33"><use href="#silhouette-lucky"/></svg>
           <svg width="24" height="25"><use href="#silhouette-mao"/></svg>
         </span>
         <span class="brand-text">
@@ -1656,20 +1834,32 @@
 
       <nav class="desktop-nav" aria-label="メインナビゲーション">
         <a href="#travel" class="nav-link">
-          <span class="nav-link-en">TRAVEL</span>
-          <span class="nav-link-ja">お出かけ・宿</span>
+          <svg class="nav-icon" width="16" height="16" aria-hidden="true"><use href="#icon-travel"/></svg>
+          <span class="nav-link-text">
+            <span class="nav-link-en">TRAVEL</span>
+            <span class="nav-link-ja">お出かけ・宿</span>
+          </span>
         </a>
         <a href="#salon" class="nav-link">
-          <span class="nav-link-en">SALON</span>
-          <span class="nav-link-ja">サロン・ケア</span>
+          <svg class="nav-icon" width="16" height="16" aria-hidden="true"><use href="#icon-salon"/></svg>
+          <span class="nav-link-text">
+            <span class="nav-link-en">SALON</span>
+            <span class="nav-link-ja">サロン・ケア</span>
+          </span>
         </a>
         <a href="#media" class="nav-link">
-          <span class="nav-link-en">MEDIA</span>
-          <span class="nav-link-ja">暮らしの記事</span>
+          <svg class="nav-icon" width="16" height="16" aria-hidden="true"><use href="#icon-media"/></svg>
+          <span class="nav-link-text">
+            <span class="nav-link-en">MEDIA</span>
+            <span class="nav-link-ja">暮らしの記事</span>
+          </span>
         </a>
         <a href="#area" class="nav-link">
-          <span class="nav-link-en">AREA</span>
-          <span class="nav-link-ja">エリアから探す</span>
+          <svg class="nav-icon" width="16" height="16" aria-hidden="true"><use href="#icon-pin"/></svg>
+          <span class="nav-link-text">
+            <span class="nav-link-en">AREA</span>
+            <span class="nav-link-ja">エリアから探す</span>
+          </span>
         </a>
       </nav>
 
@@ -1724,28 +1914,103 @@
   </div>
 
   <main id="top">
-    <!-- ② メインビジュアル & 統合検索（重ならない分離レイアウト） -->
+    <!-- ② メインビジュアル（白背景＋犬と猫の3枚組コラージュ） & 統合検索 -->
     <section class="hero" id="search-portal">
       <div class="container">
-        <div class="hero-visual-banner">
-          <svg class="hero-bg-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <circle cx="1020" cy="70" r="180" fill="#FFFFFF" opacity="0.22"/>
-            <circle cx="940" cy="240" r="120" fill="#D5E8DC" opacity="0.2"/>
-            <path d="M0 320 Q280 210 560 290 T1200 250 L1200 420 L0 420 Z" fill="#1C392B" opacity="0.55"/>
-            <path d="M0 360 Q360 280 760 340 T1200 310 L1200 420 L0 420 Z" fill="#142B20" opacity="0.5"/>
-          </svg>
-
-          <div class="hero-badge-row">
-            <span class="hero-pill">全国対応ペット情報ポータル</span>
-            <span class="hero-pill">熊本・九州エリアから順次拡大中</span>
+        <div class="hero-grid">
+          <div class="hero-copy-col">
+            <div class="hero-badge-row">
+              <span class="hero-pill">犬・猫と暮らす情報ポータル</span>
+              <span class="hero-pill hero-pill-outline">熊本・九州から全国へ</span>
+            </div>
+            <h1 class="hero-title">
+              ペットと行きたい場所、<br><span class="hero-title-accent">見つけよう。</span>
+            </h1>
+            <p class="hero-lead">
+              ペット同伴カフェ、泊まれる宿、ドッグラン、信頼できるトリミングサロン、犬猫との暮らしの知恵まで。<br>
+              「ペットと暮らす毎日を、もっと豊かに。」を叶える情報検索プラットフォームです。
+            </p>
+            <div class="hero-highlights">
+              <span class="hero-highlight-item"><span class="hero-highlight-dot"></span>同伴条件・サイズ制限を比較</span>
+              <span class="hero-highlight-item"><span class="hero-highlight-dot"></span>大型犬・猫対応も検索OK</span>
+            </div>
           </div>
-          <h1 class="hero-title">ペットと行きたい場所、見つけよう。</h1>
-          <p class="hero-lead">
-            ペット同伴カフェ、泊まれる宿、ドッグラン、信頼できるトリミングサロン、暮らしの知恵まで。<br>
-            「ペットと暮らす毎日を、もっと豊かに。」を叶える情報検索プラットフォームです。
-          </p>
+
+          <!-- 犬と猫の3枚組コラージュ（実写真がある場合は img src を設定するだけで差し替え可能） -->
+          <div class="hero-collage">
+            <button type="button" class="collage-card collage-card-main" data-collage-cat="カフェ" aria-label="犬と猫のお出かけ・カフェを探す">
+              <svg viewBox="0 0 360 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="hc-main" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#DCE9E0"/>
+                    <stop offset="100%" stop-color="#B0CCBC"/>
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="320" fill="url(#hc-main)"/>
+                <circle cx="290" cy="64" r="46" fill="#FFFFFF" opacity="0.45"/>
+                <path d="M0 230 Q100 185 210 215 T360 200 V320 H0 Z" fill="#355E4B" opacity="0.2"/>
+                <path d="M0 258 Q140 225 360 248 V320 H0 Z" fill="#264637" opacity="0.28"/>
+                <!-- らっきー＆まおの仲良しシルエット -->
+                <g transform="translate(88, 108) scale(1.7)" fill="#4D6358" opacity="0.88">
+                  <use href="#silhouette-lucky"/>
+                </g>
+                <g transform="translate(186, 134) scale(1.42)" fill="#62776C" opacity="0.88">
+                  <use href="#silhouette-mao"/>
+                </g>
+              </svg>
+              <span class="collage-caption">
+                <span>犬・猫とお出かけ</span>
+                <small>カフェ・ドッグラン →</small>
+              </span>
+            </button>
+
+            <button type="button" class="collage-card collage-card-sub" data-collage-cat="宿泊施設" aria-label="ペットと泊まれる宿を探す">
+              <svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="hc-stay" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#EFECE4"/>
+                    <stop offset="100%" stop-color="#D7D2C3"/>
+                  </linearGradient>
+                </defs>
+                <rect width="300" height="160" fill="url(#hc-stay)"/>
+                <path d="M36 122 L106 62 L176 122 V160 H36 Z" fill="#FFFFFF" opacity="0.72"/>
+                <rect x="88" y="102" width="36" height="58" rx="4" fill="#355E4B" opacity="0.28"/>
+                <g transform="translate(178, 42) scale(1.28)" fill="#5F6B65" opacity="0.86">
+                  <use href="#silhouette-tora"/>
+                </g>
+              </svg>
+              <span class="collage-caption">
+                <span>泊まれる宿</span>
+                <small>温泉・ヴィラ →</small>
+              </span>
+            </button>
+
+            <button type="button" class="collage-card collage-card-sub" data-collage-cat="ペットサロン" aria-label="ペットサロン・ケアを探す">
+              <svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="hc-salon" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#E4EEE8"/>
+                    <stop offset="100%" stop-color="#C4DACD"/>
+                  </linearGradient>
+                </defs>
+                <rect width="300" height="160" fill="url(#hc-salon)"/>
+                <circle cx="88" cy="76" r="46" fill="#FFFFFF" opacity="0.7"/>
+                <g transform="translate(66, 54) scale(1.38)" fill="#355E4B" opacity="0.72">
+                  <use href="#icon-paw"/>
+                </g>
+                <g transform="translate(176, 36) scale(1.22)" fill="#566960" opacity="0.85">
+                  <use href="#silhouette-lucky"/>
+                </g>
+              </svg>
+              <span class="collage-caption">
+                <span>サロン・ケア</span>
+                <small>トリミング・ホテル →</small>
+              </span>
+            </button>
+          </div>
         </div>
 
+        <!-- 検索ボックス（メインビジュアルと明確に分離） -->
         <div class="search-box-wrap">
           <div class="search-panel">
             <div class="search-tabs" role="tablist" aria-label="検索領域の切り替え">
@@ -1973,6 +2238,7 @@
         <div>
           <p class="footer-brand-name">HIYORI TERASU</p>
           <p class="footer-tagline">ペットと暮らす毎日を、もっと豊かに。<br>お出かけ・サロン・暮らしの情報ポータル</p>
+          <p class="footer-operator">運営：ここから</p>
           <div class="footer-brand-extras">
             <!-- 犬1匹（らっきー）・猫2匹（まお・とら）の後ろ姿シルエット -->
             <div class="footer-silhouettes" aria-label="HIYORI TERASU キャラクターシルエット（らっきー・まお・とら）">
@@ -2001,3 +2267,991 @@
         </div>
 
         <div class="footer-col">
+          <h3>SALON &amp; MEDIA</h3>
+          <ul class="footer-links">
+            <li><button type="button" data-footer-cat="ペットサロン">トリミング・ペットサロン</button></li>
+            <li><button type="button" data-footer-cat="ペットホテル">ペットホテル・シッター</button></li>
+            <li><a href="#media">ペット情報メディア</a></li>
+            <li><a href="#features">季節・目的別の特集</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>PORTAL GUIDE</h3>
+          <ul class="footer-links">
+            <li><a href="#area">全国のエリアから探す</a></li>
+            <li><a href="#news">新着情報</a></li>
+            <li><button type="button" id="footerPartnerBtn">施設掲載・広告掲載について</button></li>
+            <li>
+              <a href="https://www.instagram.com/hiyoriterasu.animals?hvrq=MTR2dzRlMmEycHNmOQ%3D%3D&utm_source=qr"
+                 target="_blank"
+                 rel="noopener noreferrer">公式Instagram（@hiyoriterasu.animals）</a>
+            </li>
+            <li><a href="#top">ページ上部へ戻る</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>※ 現在掲載されている施設・記事はサイト設計用のサンプルデータです。順次、実在の提携施設情報を公開予定です。</span>
+        <span>&copy; HIYORI TERASU by ここから All Rights Reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 詳細表示モーダル -->
+  <div class="modal-overlay" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="閉じる">&times;</button>
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- 通知トースト -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function buildVisualMarkup(theme, title, imageUrl) {
+        const themes = {
+          cafe: {
+            bg1: "#DCE8DF", bg2: "#B9D1C1",
+            icon: '<rect x="130" y="92" width="140" height="84" rx="12" fill="#FFFFFF" opacity="0.9"/><path d="M168 122h48v24a20 20 0 0 1-20 20h-8a20 20 0 0 1-20-20v-24z" fill="#355E4B"/><path d="M216 128h10a10 10 0 0 1 0 20h-10" fill="none" stroke="#355E4B" stroke-width="5"/><path d="M180 108c0-6 6-6 6-12M196 108c0-6 6-6 6-12" stroke="#628C77" stroke-width="3.5" stroke-linecap="round" fill="none"/>'
+          },
+          stay: {
+            bg1: "#D8E5DF", bg2: "#9FBBA9",
+            icon: '<path d="M118 150 L200 92 L282 150 V192 H118 Z" fill="#FFFFFF" opacity="0.92"/><rect x="176" y="142" width="48" height="50" rx="6" fill="#355E4B"/><circle cx="295" cy="78" r="22" fill="#F5F2EA" opacity="0.85"/>'
+          },
+          dogrun: {
+            bg1: "#E1ECE2", bg2: "#B8D4BE",
+            icon: '<path d="M0 165 Q120 120 240 155 T400 140 V250 H0 Z" fill="#6D9B82" opacity="0.45"/><path d="M0 190 Q160 155 400 185 V250 H0 Z" fill="#355E4B" opacity="0.55"/><circle cx="315" cy="68" r="24" fill="#FFFFFF" opacity="0.75"/><circle cx="155" cy="142" r="26" fill="#FFFFFF" opacity="0.9"/><circle cx="195" cy="128" r="32" fill="#FFFFFF" opacity="0.85"/>'
+          },
+          spot: {
+            bg1: "#DFEAE5", bg2: "#AEC9BC",
+            icon: '<path d="M70 195 L165 95 L235 165 L280 120 L345 195 Z" fill="#FFFFFF" opacity="0.88"/><circle cx="295" cy="72" r="20" fill="#F7F5EE" opacity="0.9"/><path d="M0 195 H400 V250 H0 Z" fill="#355E4B" opacity="0.35"/>'
+          },
+          salon: {
+            bg1: "#ECE9E0", bg2: "#D5DDD6",
+            icon: '<circle cx="200" cy="128" r="56" fill="#FFFFFF" opacity="0.92"/><circle cx="176" cy="112" r="10" fill="#466F5B" opacity="0.85"/><circle cx="200" cy="98" r="10" fill="#466F5B" opacity="0.85"/><circle cx="224" cy="112" r="10" fill="#466F5B" opacity="0.85"/><path d="M200 124c-16 0-28 13-28 24 0 9 7 14 15 14 5 0 9-2 13-2s8 2 13 2c8 0 15-5 15-14 0-11-12-24-28-24z" fill="#466F5B" opacity="0.85"/>'
+          },
+          media: {
+            bg1: "#E9EAE4", bg2: "#CEDAD2",
+            icon: '<rect x="118" y="72" width="164" height="114" rx="12" fill="#FFFFFF" opacity="0.94"/><rect x="138" y="94" width="60" height="44" rx="6" fill="#B9D1C1"/><rect x="210" y="96" width="52" height="8" rx="4" fill="#355E4B"/><rect x="210" y="114" width="44" height="7" rx="3.5" fill="#7D9488"/><rect x="210" y="130" width="52" height="7" rx="3.5" fill="#A6B7AE"/><rect x="138" y="152" width="124" height="8" rx="4" fill="#DCE5DF"/>'
+          },
+          feature: {
+            bg1: "#D3E3DA", bg2: "#8EB09D",
+            icon: '<circle cx="310" cy="64" r="58" fill="#FFFFFF" opacity="0.22"/><circle cx="90" cy="195" r="76" fill="#264637" opacity="0.16"/><rect x="128" y="84" width="144" height="86" rx="14" fill="#FFFFFF" opacity="0.9"/><path d="M162 128 L190 104 L216 126 L234 112 L254 146 H146 Z" fill="#355E4B" opacity="0.82"/>'
+          }
+        };
+
+        const t = themes[theme] || themes.spot;
+        const fallbackSvg =
+          '<svg viewBox="0 0 400 250" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + escapeHtml(title) + '">' +
+            '<defs><linearGradient id="g-' + theme + '" x1="0" y1="0" x2="1" y2="1">' +
+              '<stop offset="0%" stop-color="' + t.bg1 + '"/>' +
+              '<stop offset="100%" stop-color="' + t.bg2 + '"/>' +
+            '</linearGradient></defs>' +
+            '<rect width="400" height="250" fill="url(#g-' + theme + ')"/>' +
+            t.icon +
+          '</svg>';
+
+        if (imageUrl) {
+          return '<img src="' + escapeHtml(imageUrl) + '" alt="' + escapeHtml(title) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';">' +
+                 '<div style="display:none;width:100%;height:100%;">' + fallbackSvg + '</div>';
+        }
+        return fallbackSvg;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      const PURPOSE_CATEGORIES = [
+        { id: "カフェ", title: "カフェ・レストラン", sub: "テラス・店内同伴OK", theme: "cafe", domain: "TRAVEL" },
+        { id: "宿泊施設", title: "宿泊施設", sub: "ペットと泊まれる宿", theme: "stay", domain: "TRAVEL" },
+        { id: "おでかけスポット", title: "おでかけスポット", sub: "公園・観光・体験", theme: "spot", domain: "TRAVEL" },
+        { id: "ドッグラン", title: "ドッグラン", sub: "思い切り走れる芝生", theme: "dogrun", domain: "TRAVEL" },
+        { id: "ペットサロン", title: "ペットサロン", sub: "トリミング・ホテル", theme: "salon", domain: "SALON" },
+        { id: "ペットとの暮らし", title: "ペットとの暮らし", sub: "ケア・お役立ち記事", theme: "media", domain: "MEDIA" }
+      ];
+
+      const AREA_BLOCKS = [
+        {
+          region: "九州・沖縄",
+          status: "先行充実中",
+          expanding: false,
+          prefs: ["熊本県", "福岡県", "大分県", "佐賀県", "長崎県", "宮崎県", "鹿児島県", "沖縄県"],
+          highlight: ["熊本県", "福岡県", "大分県"]
+        },
+        {
+          region: "関東",
+          status: "順次掲載中",
+          expanding: true,
+          prefs: ["東京都", "神奈川県", "千葉県", "埼玉県", "茨城県", "栃木県", "群馬県"],
+          highlight: ["東京都", "神奈川県"]
+        },
+        {
+          region: "関西",
+          status: "順次掲載中",
+          expanding: true,
+          prefs: ["大阪府", "京都府", "兵庫県", "奈良県", "滋賀県", "和歌山県"],
+          highlight: ["京都府", "兵庫県"]
+        },
+        {
+          region: "中部",
+          status: "順次掲載中",
+          expanding: true,
+          prefs: ["愛知県", "静岡県", "長野県", "山梨県", "岐阜県", "石川県", "新潟県"],
+          highlight: ["長野県", "静岡県"]
+        },
+        {
+          region: "中国・四国",
+          status: "順次掲載中",
+          expanding: true,
+          prefs: ["広島県", "岡山県", "山口県", "愛媛県", "香川県", "高知県"],
+          highlight: ["広島県"]
+        },
+        {
+          region: "北海道・東北",
+          status: "順次掲載中",
+          expanding: true,
+          prefs: ["北海道", "宮城県", "福島県", "青森県", "岩手県", "秋田県", "山形県"],
+          highlight: ["北海道"]
+        }
+      ];
+
+      const PORTAL_ITEMS = [
+        {
+          id: "tr-001",
+          domain: "TRAVEL",
+          category: "カフェ",
+          title: "森の木漏れ日テラスカフェ 阿蘇（サンプル）",
+          region: "九州・沖縄",
+          prefecture: "熊本県",
+          areaLabel: "熊本県・阿蘇エリア",
+          address: "熊本県阿蘇郡南阿蘇村（サンプル所在地）",
+          summary: "阿蘇の自然を眺めながら愛犬・愛猫と過ごせる開放的なテラス席併設のカフェ。雨の日でも安心の屋根付き席を備えています。",
+          petConditions: "テラス席・一部室内席同伴可／リードまたはキャリー利用",
+          petSize: "小型犬・中型犬・大型犬・猫OK",
+          hours: "10:00〜17:30（サンプル）",
+          price: "ランチ目安 1,500円〜（サンプル）",
+          parking: "専用駐車場あり・無料（サンプル）",
+          tags: ["大型犬OK", "猫同伴可", "雨の日OK", "テラス席"],
+          theme: "cafe",
+          imageUrl: "",
+          isSample: true
+        },
+        {
+          id: "tr-002",
+          domain: "TRAVEL",
+          category: "宿泊施設",
+          title: "温泉離れ宿 ひよりの杜 黒川（サンプル）",
+          region: "九州・沖縄",
+          prefecture: "熊本県",
+          areaLabel: "熊本県・黒川温泉エリア",
+          address: "熊本県阿蘇郡南小国町（サンプル所在地）",
+          summary: "全室プライベートドッグラン付きの離れ温泉宿。ペット専用アメニティや足洗い場も完備し、初めてのペット旅行でも安心です。",
+          petConditions: "客室内フリーOK／混合ワクチン・狂犬病接種証明要",
+          petSize: "小型犬・中型犬・大型犬・猫（ケージ併用）",
+          hours: "チェックイン 15:00 / チェックアウト 10:00（サンプル）",
+          price: "1泊2食付 24,000円〜/名（サンプル）",
+          parking: "敷地内駐車場あり・EV充電対応（サンプル）",
+          tags: ["泊まれる宿", "大型犬OK", "温泉", "プライベートラン"],
+          theme: "stay",
+          imageUrl: "",
+          isSample: true
+        },
+        {
+          id: "tr-003",
+          domain: "TRAVEL",
+          category: "ドッグラン",
+          title: "くまもとグリーンパーク ドッグフィールド（サンプル）",
+          region: "九州・沖縄",
+          prefecture: "熊本県",
+          areaLabel: "熊本県・熊本市近郊",
+          address: "熊本県熊本市東区周辺（サンプル所在地）",
+          summary: "天然芝の広々としたエリアを小型犬・中大型犬に分けて整備。水飲み場や日陰のベンチも多く、週末のお出かけに最適です。",
+          petConditions: "エリア別フリー利用／鑑札・予防接種確認あり",
+          petSize: "小型犬・中型犬・大型犬（エリア分けあり）",
+          hours: "9:00〜18:00（サンプル）",
+          price: "1頭 800円〜（サンプル）",
+          parking: "第1・第2駐車場あり（サンプル）",
+          tags: ["天然芝", "大型犬OK", "エリア分け", "駐車場完備"],
+          theme: "dogrun",
+          imageUrl: "",
+          isSample: true
+        },
+        {
+          id: "tr-004",
+          domain: "TRAVEL",
+          category: "おでかけスポット",
+          title: "糸島シーサイド ガーデンウォーク（サンプル）",
+          region: "九州・沖縄",
+          prefecture: "福岡県",
+          areaLabel: "福岡県・糸島エリア",
+          address: "福岡県糸島市志摩エリア（サンプル所在地）",
+          summary: "海風を感じながら歩ける遊歩道と、ペット同伴可能なショップ・ベーカリーが集まる複合お出かけスポットです。",
+          petConditions: "屋外エリアリード着用／一部店舗キャリーで入店可",
+          petSize: "全犬種・猫（キャリー利用）",
+          hours: "9:30〜18:00（サンプル）",
+          price: "入場無料（サンプル）",
+          parking: "共用駐車場あり（サンプル）",
+          tags: ["海辺散歩", "大型犬OK", "商業施設", "写真映え"],
+          theme: "spot",
+          imageUrl: "",
+          isSample: true
+        },
+        {
+          id: "tr-005",
+          domain: "TRAVEL",
+          category: "宿泊施設",
+          title: "由布院フォレスト ヴィラ＆ペット（サンプル）",
+          region: "九州・沖縄",
+          prefecture: "大分県",
+          areaLabel: "大分県・由布院エリア",
+          address: "大分県由布市湯布院町（サンプル所在地）",
+          summary: "由布岳を望む静かな森に佇む一棟貸しヴィラ。猫ちゃん用のキャットウォーク付き客室も用意された、犬猫どちらにも優しい宿です。",
+          petConditions: "犬・猫ともに同室宿泊可／ペット用食事メニューあり",
+          petSize: "小型犬・中型犬・猫OK",
+          hours: "チェックイン 15:00 / チェックアウト 11:00（サンプル）",
+          price: "1泊素泊まり 18,000円〜/名（サンプル）",
+          parking: "各ヴィラ横付け駐車可（サンプル）",
+          tags: ["猫同伴可", "泊まれる宿", "一棟貸し", "九州旅行"],
+          theme: "stay",
+          imageUrl: "",
+          isSample: true
+        },
+        {
+          id: "tr-006",
+          domain: "TRAVEL",
+          category: "カフェ",
+          title: "軽井沢ボタニカル ベーカリーカフェ（サンプル）",
+          region: "中部",
+          prefecture: "長野県",
+          areaLabel: "長野県・軽井沢エリア",
+          address: "長野県北佐久郡軽井沢町（サンプル所在地）",
+          summary: "全国展開モデルとして掲載中の避暑地カフェサンプル。全天候型のガラス張りサンルーム席で雨の日でも愛犬とくつろげます。",
+          petConditions: "サンルーム席・テラス席同伴可",
+          petSize: "小型犬・中型犬・大型犬OK",
+          hours: "8:30〜17:00（サンプル）",
+          price: "モーニング・カフェ 1,000円〜（サンプル）",
+          parking: "専用駐車場あり（サンプル）",
+          tags: ["全国展開サンプル", "雨の日OK", "大型犬OK", "テラス席"],
+          theme: "cafe",
+          imageUrl: "",
+          isSample: true
+        },
+        {
+          id: "sl-001",
+          domain: "SALON",
+          category: "ペットサロン",
+          title: "ナチュラルケア トリミングサロン 熊本中央（サンプル）",
+          region: "九州・沖縄",
+          prefecture: "熊本県",
+          areaLabel: "熊本県・熊本市中央区",
+          address: "熊本県熊本市中央区（サンプル所在地）",
+          summary: "皮膚にやさしい低刺激シャンプーとマイクロバブルを採用。シニア犬や怖がりな子にも寄り添う完全予約制のトリミングサロンです。",
+          petConditions: "完全予約制・カウンセリング重視",
+          petSize: "小型犬・中型犬・大型犬（ラブラドール等対応）",
+          hours: "9:30〜18:30 / 水曜定休（サンプル）",
+          price: "シャンプーコース 4,500円〜（サンプル）",
+          parking: "店舗前駐車スペースあり（サンプル）",
+          tags: ["大型犬OK", "低刺激ケア", "シニア相談可"],
+          theme: "salon",
+          imageUrl: "",
+          isSample: true
+        },
+        {
+          id: "sl-002",
+          domain: "SALON",
+          category: "ペットホテル",
+          title: "キャット＆ドッグ ケアホテル 福岡天神（サンプル）",
+          region: "九州・沖縄",
+          prefecture: "福岡県",
+          areaLabel: "福岡県・福岡市中央区",
+          address: "福岡県福岡市中央区（サンプル所在地）",
+          summary: "犬専用フロアと猫専用防音フロアを完全分離したストレスフリーなペットホテル。滞在中の様子を写真付きで定期報告します。",
+          petConditions: "犬・猫フロア完全分離／24時間空調管理",
+          petSize: "小型犬・中型犬・猫OK",
+          hours: "8:00〜20:00（サンプル）",
+          price: "1泊 5,500円〜（サンプル）",
+          parking: "提携コインパーキングあり（サンプル）",
+          tags: ["猫専用フロア", "写真レポート", "ペットホテル"],
+          theme: "salon",
+          imageUrl: "",
+          isSample: true
+        },
+        {
+          id: "sl-003",
+          domain: "SALON",
+          category: "ペットサロン",
+          title: "訪問ペットシッター＆ケア ひよりサポート（サンプル）",
+          region: "九州・沖縄",
+          prefecture: "熊本県",
+          areaLabel: "熊本県・熊本市・合志・菊陽エリア",
+          address: "熊本県熊本市周辺（訪問サービス・サンプル）",
+          summary: "環境の変化が苦手な猫ちゃんや老犬のために、ご自宅へ訪問してごはん・トイレケア・お散歩をサポートするシッターサービスです。",
+          petConditions: "事前打ち合わせ必須／鍵の受け渡し安心管理",
+          petSize: "全犬種・猫・小動物相談可",
+          hours: "8:00〜19:00（サンプル）",
+          price: "1回45分 3,300円〜（サンプル）",
+          parking: "訪問対応のため不要（サンプル）",
+          tags: ["猫対応", "自宅訪問", "シニアケア"],
+          theme: "salon",
+          imageUrl: "",
+          isSample: true
+        },
+        {
+          id: "md-001",
+          domain: "MEDIA",
+          category: "ペットとの暮らし",
+          mediaCategory: "旅行・お出かけ",
+          title: "初めてのペット同伴旅行チェックリスト｜持ち物と宿選びのポイント（サンプル）",
+          region: "九州・沖縄",
+          prefecture: "熊本県",
+          areaLabel: "全国・旅行ガイド",
+          date: "2026.12.01",
+          summary: "予防接種証明書の準備から、車移動の休憩タイミング、宿泊先でのマナーまで、愛犬・愛猫との旅行を快適にする基本をまとめました。",
+          body: "ペットと泊まれる宿やカフェが増える一方で、事前準備をしておくだけで当日の安心感は大きく変わります。まずは「混合ワクチン・狂犬病予防接種の証明書」「食べ慣れたフード」「においのついたブランケット」を基本セットとして用意しましょう。施設によってサイズ制限や同伴可能エリアが異なるため、HIYORI TERASUの施設詳細欄で事前確認するのがおすすめです。（※本記事は構成確認用のサンプル記事です）",
+          tags: ["旅行準備", "宿選び", "お出かけマナー"],
+          theme: "media",
+          imageUrl: "",
+          isSample: true
+        },
+        {
+          id: "md-002",
+          domain: "MEDIA",
+          category: "ペットとの暮らし",
+          mediaCategory: "犬猫のケア",
+          title: "大型犬の関節ケアと季節の変わり目に気をつけたい体調サイン（サンプル）",
+          region: "九州・沖縄",
+          prefecture: "熊本県",
+          areaLabel: "健康・ケア",
+          date: "2026.11.24",
+          summary: "ラブラドールレトリバーなどの大型犬が元気に歩き続けるための床環境づくり、適正体重管理、お散歩後のチェック習慣を解説します。",
+          body: "活発で穏やかな性格の大型犬は、関節への負担を日頃から軽減してあげることが大切です。室内のフローリングには滑り止めマットを敷き、お散歩後は肉球の乾燥や歩様の変化を優しく確認する習慣をつけましょう。季節の変わり目は気温差で体調を崩しやすいため、飲水量や食欲の小さな変化も見逃さないことがポイントです。（※本記事は構成確認用のサンプル記事です）",
+          tags: ["大型犬", "健康ケア", "室内環境"],
+          theme: "media",
+          imageUrl: "",
+          isSample: true
+        },
+        {
+          id: "md-003",
+          domain: "MEDIA",
+          category: "ペットとの暮らし",
+          mediaCategory: "ペットとの暮らし",
+          title: "犬と猫が一緒に暮らすお家の工夫｜安心できるゾーニングと休息スペース（サンプル）",
+          region: "九州・沖縄",
+          prefecture: "福岡県",
+          areaLabel: "犬猫との暮らし",
+          date: "2026.11.18",
+          summary: "犬と猫が多頭で心地よく暮らすための上下動線の作り方、ごはんスペースの分け方、お互いのペースを尊重する接し方をご紹介します。",
+          body: "犬と猫は習性や快適な距離感が異なります。猫が高い場所へ避難できるキャットタワーや棚を設け、犬が入れない専用の食事・トイレ空間を用意することで、双方のストレスを大きく減らせます。無理に距離を縮めようとせず、穏やかに同じ空間でくつろげる環境づくりを目指しましょう。（※本記事は構成確認用のサンプル記事です）",
+          tags: ["多頭飼い", "猫との暮らし", "インテリア"],
+          theme: "media",
+          imageUrl: "",
+          isSample: true
+        },
+        {
+          id: "md-004",
+          domain: "MEDIA",
+          category: "ペットとの暮らし",
+          mediaCategory: "地域のペット情報",
+          title: "熊本・阿蘇エリアのドライブモデルコース｜犬と巡る高原とカフェ（サンプル）",
+          region: "九州・沖縄",
+          prefecture: "熊本県",
+          areaLabel: "熊本・地域特集",
+          date: "2026.11.10",
+          summary: "草原の絶景スポットでの朝散歩から、テラス席が心地よいランチ、夕方のドッグランまで、熊本を1日満喫するお出かけプランをご提案。",
+          body: "熊本・阿蘇エリアは、広大な自然とともにペット同伴できるカフェや宿が点在する人気エリアです。午前中の涼しい時間帯に公園や高原を散策し、お昼は屋根付きテラスのあるカフェでひと休み。移動距離にゆとりを持たせることで、ペットにも飼い主にも無理のない週末ドライブを楽しめます。（※本記事は構成確認用のサンプル記事です）",
+          tags: ["熊本", "阿蘇ドライブ", "モデルコース"],
+          theme: "spot",
+          imageUrl: "",
+          isSample: true
+        }
+      ];
+
+      const NEWS_ITEMS = [
+        { date: "2026.12.05", tag: "お知らせ", title: "HIYORI TERASU ポータルサイトを公開しました（運営：ここから／熊本・九州から全国へ順次拡大中）", targetId: "md-001" },
+        { date: "2026.12.01", tag: "TRAVEL", title: "【サンプル掲載】熊本・阿蘇エリアのペット同伴テラスカフェ情報を追加しました", targetId: "tr-001" },
+        { date: "2026.11.26", tag: "SALON", title: "【サンプル掲載】犬猫フロア完全分離のペットホテル情報を掲載しました", targetId: "sl-002" },
+        { date: "2026.11.20", tag: "MEDIA", title: "【サンプル記事】犬と猫が心地よく暮らすための住環境づくりガイドを公開", targetId: "md-003" }
+      ];
+
+      const FEATURE_ITEMS = [
+        {
+          kicker: "SEASONAL FEATURE",
+          title: "ペットと楽しむ春のお出かけ",
+          desc: "桜並木のお散歩道や、心地よい風を感じるテラス席をピックアップ。",
+          filter: { keyword: "", category: "おでかけスポット", area: "" },
+          theme: "spot"
+        },
+        {
+          kicker: "STAY GUIDE",
+          title: "ペットと泊まれる宿特集",
+          desc: "温泉付き離れやプライベートドッグランのある上質な宿を比較。",
+          filter: { keyword: "", category: "宿泊施設", area: "" },
+          theme: "stay"
+        },
+        {
+          kicker: "RAINY DAY",
+          title: "雨の日のお出かけ先",
+          desc: "屋根付きテラスや室内同伴OKのカフェなど、天候を気にせず楽しめる場所。",
+          filter: { keyword: "雨の日", category: "", area: "" },
+          theme: "feature"
+        },
+        {
+          kicker: "KYUSHU PICKUP",
+          title: "九州のペット同伴カフェ",
+          desc: "熊本・福岡・大分を中心に、愛犬・愛猫とくつろげるカフェをご紹介。",
+          filter: { keyword: "", category: "カフェ", area: "九州・沖縄" },
+          theme: "cafe"
+        }
+      ];
+
+      const purposeGrid = document.getElementById("purposeGrid");
+      const areaGrid = document.getElementById("areaGrid");
+      const travelGrid = document.getElementById("travelGrid");
+      const newsList = document.getElementById("newsList");
+      const featuresGrid = document.getElementById("featuresGrid");
+      const mediaGrid = document.getElementById("mediaGrid");
+      const salonGrid = document.getElementById("salonGrid");
+
+      const searchForm = document.getElementById("portalSearchForm");
+      const searchArea = document.getElementById("searchArea");
+      const searchCategory = document.getElementById("searchCategory");
+      const searchKeyword = document.getElementById("searchKeyword");
+      const searchTabs = document.querySelectorAll(".search-tab");
+      const searchResultsSection = document.getElementById("searchResultsSection");
+      const searchResultsContainer = document.getElementById("searchResultsContainer");
+      const resultsSummaryText = document.getElementById("resultsSummaryText");
+      const resetSearchBtn = document.getElementById("resetSearchBtn");
+
+      const detailModal = document.getElementById("detailModal");
+      const modalMedia = document.getElementById("modalMedia");
+      const modalContent = document.getElementById("modalContent");
+      const modalCloseBtn = document.getElementById("modalCloseBtn");
+      const toastEl = document.getElementById("toast");
+
+      let activeSearchDomain = "all";
+      let toastTimer = null;
+
+      function createPortalCard(item) {
+        const article = document.createElement("article");
+        article.className = "portal-card";
+        const badgeText = item.domain === "MEDIA" ? (item.mediaCategory || "MEDIA") : item.category;
+        const actionLabel = item.domain === "MEDIA" ? "記事を読む →" : "施設の詳細を見る →";
+        const subMeta = item.domain === "MEDIA" ? (item.date || "") : (item.petSize || "");
+
+        article.innerHTML =
+          '<div class="card-media">' +
+            buildVisualMarkup(item.theme, item.title, item.imageUrl) +
+            '<div class="card-badges-top">' +
+              '<span class="badge-category">' + escapeHtml(badgeText) + '</span>' +
+              (item.isSample ? '<span class="badge-sample">サンプル</span>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="card-meta-row">' +
+              '<span class="card-area">' +
+                '<svg width="13" height="13" aria-hidden="true"><use href="#icon-pin"/></svg>' +
+                escapeHtml(item.areaLabel) +
+              '</span>' +
+            '</div>' +
+            '<h3 class="card-title">' + escapeHtml(item.title) + '</h3>' +
+            '<p class="card-desc">' + escapeHtml(item.summary) + '</p>' +
+            '<div class="card-tags">' +
+              item.tags.map(function (t) { return '<span class="pet-tag">#' + escapeHtml(t) + '</span>'; }).join("") +
+            '</div>' +
+            '<div class="card-footer-action">' +
+              '<span style="color:var(--color-text-muted);font-size:0.75rem;">' + escapeHtml(subMeta) + '</span>' +
+              '<button type="button" class="card-detail-btn" data-open-id="' + escapeHtml(item.id) + '">' + actionLabel + '</button>' +
+            '</div>' +
+          '</div>';
+
+        return article;
+      }
+
+      function renderPurpose() {
+        purposeGrid.innerHTML = "";
+        PURPOSE_CATEGORIES.forEach(function (cat) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "category-card";
+          btn.innerHTML =
+            '<div class="category-thumb">' + buildVisualMarkup(cat.theme, cat.title, "") + '</div>' +
+            '<div class="category-body">' +
+              '<h3 class="category-title">' + escapeHtml(cat.title) + '</h3>' +
+              '<p class="category-sub">' + escapeHtml(cat.sub) + '</p>' +
+            '</div>';
+          btn.addEventListener("click", function () {
+            runSearch({ domain: cat.domain, category: cat.id, area: "", keyword: "" }, true);
+          });
+          purposeGrid.appendChild(btn);
+        });
+      }
+
+      function renderAreas() {
+        areaGrid.innerHTML = "";
+        AREA_BLOCKS.forEach(function (block) {
+          const card = document.createElement("div");
+          card.className = "area-card";
+          const prefHtml = block.prefs.map(function (p) {
+            const hl = block.highlight.indexOf(p) !== -1 ? " is-highlight" : "";
+            return '<button type="button" class="pref-chip' + hl + '" data-pref="' + escapeHtml(p) + '">' + escapeHtml(p) + '</button>';
+          }).join("");
+
+          card.innerHTML =
+            '<div class="area-card-head">' +
+              '<button type="button" class="area-region-btn" data-region="' + escapeHtml(block.region) + '">' +
+                '<svg width="16" height="16" aria-hidden="true"><use href="#icon-pin"/></svg>' +
+                escapeHtml(block.region) +
+              '</button>' +
+              '<span class="area-status' + (block.expanding ? ' is-expanding' : '') + '">' + escapeHtml(block.status) + '</span>' +
+            '</div>' +
+            '<div class="pref-list">' + prefHtml + '</div>';
+
+          areaGrid.appendChild(card);
+        });
+
+        areaGrid.addEventListener("click", function (e) {
+          const regionBtn = e.target.closest("[data-region]");
+          if (regionBtn) {
+            runSearch({ domain: "all", area: regionBtn.dataset.region, category: "", keyword: "" }, true);
+            return;
+          }
+          const prefBtn = e.target.closest("[data-pref]");
+          if (prefBtn) {
+            runSearch({ domain: "all", area: prefBtn.dataset.pref, category: "", keyword: "" }, true);
+          }
+        });
+      }
+
+      function renderTravel(categoryFilter) {
+        travelGrid.innerHTML = "";
+        const items = PORTAL_ITEMS.filter(function (i) {
+          if (i.domain !== "TRAVEL") return false;
+          return categoryFilter === "all" || i.category === categoryFilter;
+        });
+        items.forEach(function (item) {
+          travelGrid.appendChild(createPortalCard(item));
+        });
+      }
+
+      function renderNews() {
+        newsList.innerHTML = "";
+        NEWS_ITEMS.forEach(function (n) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "news-item";
+          btn.innerHTML =
+            '<div class="news-meta">' +
+              '<span>' + escapeHtml(n.date) + '</span>' +
+              '<span class="news-tag">' + escapeHtml(n.tag) + '</span>' +
+            '</div>' +
+            '<span class="news-title">' + escapeHtml(n.title) + '</span>';
+          btn.addEventListener("click", function () {
+            openItemModal(n.targetId);
+          });
+          newsList.appendChild(btn);
+        });
+      }
+
+      function renderFeatures() {
+        featuresGrid.innerHTML = "";
+        FEATURE_ITEMS.forEach(function (f) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "feature-card";
+          btn.innerHTML =
+            '<div class="feature-visual">' + buildVisualMarkup(f.theme, f.title, "") + '</div>' +
+            '<div class="feature-body">' +
+              '<div class="feature-kicker">' + escapeHtml(f.kicker) + '</div>' +
+              '<h3 class="feature-title">' + escapeHtml(f.title) + '</h3>' +
+              '<p class="feature-desc">' + escapeHtml(f.desc) + '</p>' +
+            '</div>';
+          btn.addEventListener("click", function () {
+            runSearch({
+              domain: "all",
+              area: f.filter.area,
+              category: f.filter.category,
+              keyword: f.filter.keyword
+            }, true);
+          });
+          featuresGrid.appendChild(btn);
+        });
+      }
+
+      function renderMedia(mediaCatFilter) {
+        mediaGrid.innerHTML = "";
+        const items = PORTAL_ITEMS.filter(function (i) {
+          if (i.domain !== "MEDIA") return false;
+          return mediaCatFilter === "all" || i.mediaCategory === mediaCatFilter;
+        });
+        items.forEach(function (item) {
+          mediaGrid.appendChild(createPortalCard(item));
+        });
+      }
+
+      function renderSalon() {
+        salonGrid.innerHTML = "";
+        PORTAL_ITEMS.filter(function (i) { return i.domain === "SALON"; }).forEach(function (item) {
+          salonGrid.appendChild(createPortalCard(item));
+        });
+      }
+
+      function runSearch(params, scrollToResults) {
+        activeSearchDomain = params.domain || "all";
+        searchTabs.forEach(function (tab) {
+          tab.classList.toggle("is-active", tab.dataset.domain === activeSearchDomain);
+        });
+
+        const areaVal = params.area || "";
+        const hasAreaOption = Array.from(searchArea.options).some(function (opt) { return opt.value === areaVal; });
+        searchArea.value = hasAreaOption ? areaVal : "";
+
+        const catVal = params.category || "";
+        searchCategory.value = catVal;
+        const kwVal = (!hasAreaOption && areaVal) ? (params.keyword ? areaVal + " " + params.keyword : areaVal) : (params.keyword || "");
+        searchKeyword.value = kwVal;
+
+        const keywordNormalized = kwVal.trim().toLowerCase();
+
+        const results = PORTAL_ITEMS.filter(function (item) {
+          if (activeSearchDomain !== "all" && item.domain !== activeSearchDomain) {
+            return false;
+          }
+          if (areaVal) {
+            const areaMatch =
+              item.region === areaVal ||
+              item.prefecture === areaVal ||
+              item.areaLabel.indexOf(areaVal) !== -1;
+            if (!areaMatch) return false;
+          }
+          if (catVal) {
+            const catMatch = item.category === catVal || item.mediaCategory === catVal;
+            if (!catMatch) return false;
+          }
+          if (keywordNormalized) {
+            const haystack = [
+              item.title,
+              item.summary,
+              item.region,
+              item.prefecture,
+              item.areaLabel,
+              item.category,
+              item.mediaCategory || "",
+              item.petConditions || "",
+              item.petSize || "",
+              item.tags.join(" ")
+            ].join(" ").toLowerCase();
+
+            const tokens = keywordNormalized.split(/\s+/);
+            const allMatch = tokens.every(function (tk) { return haystack.indexOf(tk) !== -1; });
+            if (!allMatch) return false;
+          }
+          return true;
+        });
+
+        renderSearchResults(results, { domain: activeSearchDomain, area: areaVal, category: catVal, keyword: kwVal });
+
+        if (scrollToResults) {
+          searchResultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function renderSearchResults(results, cond) {
+        searchResultsSection.classList.add("is-visible");
+        const parts = [];
+        if (cond.domain !== "all") parts.push(cond.domain);
+        if (cond.area) parts.push(cond.area);
+        if (cond.category) parts.push(cond.category);
+        if (cond.keyword) parts.push("「" + cond.keyword + "」");
+        const label = parts.length ? parts.join(" × ") + " の検索結果：" : "すべての掲載情報：";
+
+        resultsSummaryText.innerHTML = escapeHtml(label) + '<span class="results-count">' + results.length + '</span>件';
+        searchResultsContainer.innerHTML = "";
+
+        if (results.length === 0) {
+          searchResultsContainer.style.display = "block";
+          searchResultsContainer.innerHTML =
+            '<div class="empty-state">' +
+              '<h3>条件に一致する情報が見つかりませんでした</h3>' +
+              '<p>現在、熊本・九州エリアを中心にサンプルデータを掲載中です。エリアを「全国すべて」に変更するか、別のキーワードでお試しください。</p>' +
+              '<button type="button" class="btn-primary" id="emptyResetBtn" style="max-width:260px;">すべての掲載情報を見る</button>' +
+            '</div>';
+          const emptyResetBtn = document.getElementById("emptyResetBtn");
+          if (emptyResetBtn) {
+            emptyResetBtn.addEventListener("click", function () {
+              runSearch({ domain: "all", area: "", category: "", keyword: "" }, false);
+            });
+          }
+          return;
+        }
+
+        searchResultsContainer.style.display = "grid";
+        results.forEach(function (item) {
+          searchResultsContainer.appendChild(createPortalCard(item));
+        });
+      }
+
+      function openItemModal(itemId) {
+        const item = PORTAL_ITEMS.find(function (i) { return i.id === itemId; });
+        if (!item) return;
+
+        modalMedia.innerHTML = buildVisualMarkup(item.theme, item.title, item.imageUrl);
+
+        if (item.domain === "MEDIA") {
+          modalContent.innerHTML =
+            '<div class="card-meta-row">' +
+              '<span class="badge-category">' + escapeHtml(item.mediaCategory || "MEDIA") + '</span>' +
+              '<span>' + escapeHtml(item.date || "") + '</span>' +
+              '<span class="badge-sample">サンプル記事</span>' +
+            '</div>' +
+            '<h2 class="modal-title" id="modalTitle">' + escapeHtml(item.title) + '</h2>' +
+            '<div class="modal-sample-notice">※ 本記事はポータル構成確認用のサンプルコンテンツです。</div>' +
+            '<p style="margin:0 0 16px;font-size:0.95rem;line-height:1.85;">' + escapeHtml(item.summary) + '</p>' +
+            '<p style="margin:0 0 20px;font-size:0.95rem;line-height:1.9;color:var(--color-text);">' + escapeHtml(item.body || "") + '</p>' +
+            '<div class="card-tags">' +
+              item.tags.map(function (t) { return '<span class="pet-tag">#' + escapeHtml(t) + '</span>'; }).join("") +
+            '</div>';
+        } else {
+          modalContent.innerHTML =
+            '<div class="card-meta-row">' +
+              '<span class="badge-category">' + escapeHtml(item.domain + "｜" + item.category) + '</span>' +
+              '<span class="card-area">' + escapeHtml(item.areaLabel) + '</span>' +
+              '<span class="badge-sample">サンプル施設</span>' +
+            '</div>' +
+            '<h2 class="modal-title" id="modalTitle">' + escapeHtml(item.title) + '</h2>' +
+            '<div class="modal-sample-notice">※ 掲載中の住所・営業時間・料金等は、将来の施設掲載フォーマットを示すサンプル情報です。実在の施設情報とは異なります。</div>' +
+            '<p style="margin:0 0 14px;font-size:0.94rem;line-height:1.8;">' + escapeHtml(item.summary) + '</p>' +
+            '<table class="spec-table">' +
+              '<tr><th>所在地</th><td>' + escapeHtml(item.address) + '</td></tr>' +
+              '<tr><th>ペット同伴条件</th><td>' + escapeHtml(item.petConditions) + '</td></tr>' +
+              '<tr><th>ペット種別・サイズ</th><td>' + escapeHtml(item.petSize) + '</td></tr>' +
+              '<tr><th>営業時間</th><td>' + escapeHtml(item.hours) + '</td></tr>' +
+              '<tr><th>料金目安</th><td>' + escapeHtml(item.price) + '</td></tr>' +
+              '<tr><th>駐車場情報</th><td>' + escapeHtml(item.parking) + '</td></tr>' +
+            '</table>' +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn-primary" data-sample-link="reservation">予約ページへ（準備中）</button>' +
+              '<button type="button" class="btn-outline" data-sample-link="official">公式サイトを見る（準備中）</button>' +
+            '</div>';
+        }
+
+        openModal();
+      }
+
+      function openPartnerModal() {
+        modalMedia.innerHTML = buildVisualMarkup("feature", "施設掲載・広告のご案内", "");
+        modalContent.innerHTML =
+          '<span class="badge-category">FOR BUSINESS</span>' +
+          '<h2 class="modal-title" id="modalTitle">施設掲載・広告・タイアップのご案内</h2>' +
+          '<p style="margin:0 0 14px;font-size:0.93rem;">HIYORI TERASU（運営：ここから）では、ペットと暮らすユーザーに価値ある情報を届けるため、全国のペット関連施設・事業者様との連携を進めています。</p>' +
+          '<table class="spec-table">' +
+            '<tr><th>運営</th><td>ここから（HIYORI TERASU 運営事務局）</td></tr>' +
+            '<tr><th>対象施設</th><td>ペット同伴カフェ・飲食店、宿泊施設、ドッグラン、トリミングサロン、ペットホテル、シッター等</td></tr>' +
+            '<tr><th>想定メニュー</th><td>基本施設掲載 / PR特集・タイアップ記事 / バナー広告 / 予約・公式サイト送客</td></tr>' +
+            '<tr><th>対応エリア</th><td>熊本・九州エリアを先行強化中（全国からの掲載相談も可能）</td></tr>' +
+          '</table>' +
+          '<div class="modal-actions">' +
+            '<a href="https://www.instagram.com/hiyoriterasu.animals?hvrq=MTR2dzRlMmEycHNmOQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn-primary">公式Instagramから問い合わせる</a>' +
+          '</div>';
+        openModal();
+      }
+
+      function openModal() {
+        detailModal.classList.add("is-open");
+        detailModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        detailModal.classList.remove("is-open");
+        detailModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("is-visible");
+        }, 3200);
+      }
+
+      searchTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          activeSearchDomain = tab.dataset.domain;
+          searchTabs.forEach(function (t) { t.classList.remove("is-active"); });
+          tab.classList.add("is-active");
+        });
+      });
+
+      searchForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        runSearch({
+          domain: activeSearchDomain,
+          area: searchArea.value,
+          category: searchCategory.value,
+          keyword: searchKeyword.value
+        }, true);
+      });
+
+      resetSearchBtn.addEventListener("click", function () {
+        searchArea.value = "";
+        searchCategory.value = "";
+        searchKeyword.value = "";
+        activeSearchDomain = "all";
+        searchTabs.forEach(function (t) { t.classList.toggle("is-active", t.dataset.domain === "all"); });
+        searchResultsSection.classList.remove("is-visible");
+      });
+
+      document.querySelectorAll(".quick-tag-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          runSearch({
+            domain: "all",
+            area: "",
+            category: btn.dataset.quickCategory || "",
+            keyword: btn.dataset.quickKeyword || ""
+          }, true);
+        });
+      });
+
+      document.querySelectorAll("[data-collage-cat]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          runSearch({ domain: "all", area: "", category: btn.dataset.collageCat, keyword: "" }, true);
+        });
+      });
+
+      document.getElementById("travelFilterPills").addEventListener("click", function (e) {
+        const pill = e.target.closest("[data-travel-cat]");
+        if (!pill) return;
+        this.querySelectorAll(".filter-pill").forEach(function (p) { p.classList.remove("is-active"); });
+        pill.classList.add("is-active");
+        renderTravel(pill.dataset.travelCat);
+      });
+
+      document.getElementById("mediaFilterPills").addEventListener("click", function (e) {
+        const pill = e.target.closest("[data-media-cat]");
+        if (!pill) return;
+        this.querySelectorAll(".filter-pill").forEach(function (p) { p.classList.remove("is-active"); });
+        pill.classList.add("is-active");
+        renderMedia(pill.dataset.mediaCat);
+      });
+
+      document.querySelectorAll("[data-jump-domain]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          runSearch({ domain: btn.dataset.jumpDomain, area: "", category: "", keyword: "" }, true);
+        });
+      });
+
+      document.querySelectorAll("[data-footer-cat]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          runSearch({ domain: "all", area: "", category: btn.dataset.footerCat, keyword: "" }, true);
+        });
+      });
+
+      document.getElementById("headerSearchBtn").addEventListener("click", function () {
+        document.getElementById("search-portal").scrollIntoView({ behavior: "smooth" });
+        setTimeout(function () { searchKeyword.focus(); }, 350);
+      });
+
+      const menuToggleBtn = document.getElementById("menuToggleBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+
+      menuToggleBtn.addEventListener("click", function () {
+        const isOpen = mobileDrawer.classList.toggle("is-open");
+        menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
+        mobileDrawer.setAttribute("aria-hidden", String(!isOpen));
+      });
+
+      mobileDrawer.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          mobileDrawer.classList.remove("is-open");
+          menuToggleBtn.setAttribute("aria-expanded", "false");
+          mobileDrawer.setAttribute("aria-hidden", "true");
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        const openBtn = e.target.closest("[data-open-id]");
+        if (openBtn) {
+          openItemModal(openBtn.dataset.openId);
+          return;
+        }
+        const sampleLink = e.target.closest("[data-sample-link]");
+        if (sampleLink) {
+          const type = sampleLink.dataset.sampleLink;
+          if (type === "reservation") {
+            showToast("予約連携リンク枠（実施設公開時に外部予約サイト等へ接続されます）");
+          } else if (type === "official") {
+            showToast("公式サイト送客リンク枠（実施設公開時に公式サイトへ接続されます）");
+          }
+        }
+      });
+
+      document.getElementById("topBarPartnerBtn").addEventListener("click", openPartnerModal);
+      document.getElementById("openPartnerModalBtn").addEventListener("click", openPartnerModal);
+      document.getElementById("footerPartnerBtn").addEventListener("click", openPartnerModal);
+
+      modalCloseBtn.addEventListener("click", closeModal);
+      detailModal.addEventListener("click", function (e) {
+        if (e.target === detailModal) closeModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && detailModal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("click", function (e) {
+        const targetBtn = e.target.closest(".search-submit-btn, .category-card, .pref-chip, .quick-tag-btn, .collage-card");
+        if (!targetBtn) return;
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("class", "paw-spark");
+        svg.style.left = e.clientX + "px";
+        svg.style.top = e.clientY + "px";
+        svg.innerHTML = '<use href="#icon-paw"/>';
+        document.body.appendChild(svg);
+        setTimeout(function () {
+          if (svg.parentNode) svg.parentNode.removeChild(svg);
+        }, 700);
+      });
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-inview");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        document.querySelectorAll(".section").forEach(function (sec) {
+          sec.classList.add("reveal");
+          observer.observe(sec);
+        });
+      }
+
+      renderPurpose();
+      renderAreas();
+      renderTravel("all");
+      renderNews();
+      renderFeatures();
+      renderMedia("all");
+      renderSalon();
+    })();
+  </script>
+</body>
+</html>
