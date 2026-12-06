@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>ひよりテラス｜ペットと、もっといい時間を。</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+
+  --green: #285b35;
+
+  --green2: #397b35;
+
+  --pale: #eaf5d3;
+
+  --mint: #b8d8a8;
+
+  --cream: #f8faf5;
+
+  --text: #202820;
+
+  --muted: #687168;
+
+}
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  color: var(--text);
+
+  background: #fff;
+
+  font-family: "Google Sans", "Noto Sans JP", sans-serif;
+
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font: inherit; cursor: pointer; }
+
+/* ヘッダー */
+
+.header {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 24px;
+
+  padding: 20px clamp(16px,4vw,56px);
+
+  min-height: 104px;
+
+}
+
+.brand {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  white-space: nowrap;
+
+}
+
+.brand-paw {
+
+  width: 40px;
+
+  color: var(--green2);
+
+}
+
+.brand-name {
+
+  font-size: clamp(22px,2.2vw,32px);
+
+  font-weight: 800;
+
+  letter-spacing: .04em;
+
+}
+
+.brand-en {
+
+  display: block;
+
+  text-align: center;
+
+  font-size: 11px;
+
+  letter-spacing: .18em;
+
+  font-weight: 600;
+
+  margin-top: 2px;
+
+}
+
+.nav {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: clamp(12px,2.5vw,32px);
+
+}
+
+.nav a {
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  text-align: center;
+
+}
+
+.nav a span {
+
+  display: block;
+
+  font-size: 11px;
+
+  font-weight: 500;
+
+  margin-top: 3px;
+
+}
+
+.header-actions {
+
+  display: flex;
+
+  gap: 12px;
+
+  align-items: center;
+
+}
+
+.round-button {
+
+  width: 44px;
+
+  height: 44px;
+
+  border: 0;
+
+  border-radius: 50%;
+
+  color: white;
+
+  background: var(--green2);
+
+  display: grid;
+
+  place-items: center;
+
+}
+
+.menu-button {
+
+  border: 0;
+
+  background: transparent;
+
+  color: var(--green);
+
+  font-size: 28px;
+
+}
+
+/* メインビジュアル */
+
+.hero {
+
+  min-height: 480px;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: clamp(28px,6vw,76px);
+
+  background:
+
+    linear-gradient(90deg,rgba(255,255,255,.94),rgba(255,255,255,.72) 38%,transparent 72%),
+
+    url("https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1800&q=85");
+
+  background-size: cover;
+
+  background-position: center;
+
+}
+
+.hero-content { max-width: 510px; }
+
+.hero h1 {
+
+  color: var(--green);
+
+  font-size: clamp(34px,4.8vw,58px);
+
+  line-height: 1.35;
+
+  margin: 0 0 20px;
+
+  font-weight: 800;
+
+  letter-spacing: -.03em;
+
+}
+
+.accent {
+
+  width: 270px;
+
+  max-width: 70%;
+
+  height: 8px;
+
+  border-bottom: 5px solid #b6df61;
+
+  transform: rotate(-2deg);
+
+  margin: 0 0 28px 10px;
+
+}
+
+.hero p {
+
+  font-size: clamp(15px,1.5vw,18px);
+
+  font-weight: 600;
+
+  line-height: 1.85;
+
+  margin: 0;
+
+}
+
+/* カテゴリー */
+
+.categories {
+
+  display: grid;
+
+  grid-template-columns: repeat(3,1fr);
+
+  gap: 20px;
+
+  padding: 30px clamp(16px,4vw,56px) 12px;
+
+}
+
+.category {
+
+  background: linear-gradient(135deg,#f7faf2,#f0f5e9);
+
+  border-radius: 24px;
+
+  padding: 24px;
+
+  display: grid;
+
+  grid-template-columns: 64px 1fr auto;
+
+  gap: 16px;
+
+  align-items: center;
+
+  transition: transform .2s, background .2s;
+
+}
+
+.category:hover {
+
+  transform: translateY(-3px);
+
+  background: #edf6df;
+
+}
+
+.category-icon {
+
+  width: 64px;
+
+  height: 64px;
+
+  border-radius: 50%;
+
+  background: var(--pale);
+
+  display: grid;
+
+  place-items: center;
+
+  color: var(--green2);
+
+}
+
+.category h2 {
+
+  margin: 0;
+
+  font-size: 25px;
+
+  line-height: 1.2;
+
+}
+
+.category h2 small {
+
+  display: block;
+
+  font-size: 16px;
+
+  margin-top: 4px;
+
+}
+
+.category p {
+
+  margin: 10px 0 0;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+
+  font-weight: 600;
+
+}
+
+.arrow {
+
+  width: 36px;
+
+  height: 36px;
+
+  border-radius: 50%;
+
+  background: var(--pale);
+
+  color: var(--green);
+
+  display: grid;
+
+  place-items: center;
+
+  font-size: 24px;
+
+}
+
+/* 新着記事 */
+
+.articles {
+
+  padding: 48px clamp(16px,4vw,56px) 60px;
+
+}
+
+.section-head {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 24px;
+
+}
+
+.section-head h2 {
+
+  color: var(--green);
+
+  font-size: clamp(28px,3vw,38px);
+
+  margin: 0;
+
+  font-weight: 800;
+
+}
+
+.more {
+
+  border: 1.5px solid var(--green2);
+
+  border-radius: 99px;
+
+  padding: 10px 20px;
+
+  font-weight: 700;
+
+  color: var(--green);
+
+  background: white;
+
+}
+
+.article-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(3,1fr);
+
+  gap: 20px;
+
+}
+
+.article-card img {
+
+  width: 100%;
+
+  height: clamp(150px,18vw,220px);
+
+  object-fit: cover;
+
+  border-radius: 16px;
+
+  display: block;
+
+}
+
+.tag {
+
+  display: inline-block;
+
+  margin: -14px 0 8px 14px;
+
+  padding: 5px 14px;
+
+  border-radius: 99px;
+
+  color: white;
+
+  background: var(--green2);
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+}
+
+.article-card h3 {
+
+  font-size: clamp(16px,1.8vw,21px);
+
+  line-height: 1.55;
+
+  margin: 0 12px 8px;
+
+}
+
+.date {
+
+  color: var(--muted);
+
+  font-size: 14px;
+
+  margin: 0 12px;
+
+}
+
+/* フッター・犬猫シルエット */
+
+.footer {
+
+  text-align: center;
+
+  padding: 35px 20px 0;
+
+  background: linear-gradient(#fff,#f8fbf2 55%,#e3f0d4);
+
+  overflow: hidden;
+
+}
+
+.footer-message {
+
+  color: var(--green);
+
+  font-size: clamp(20px,2.6vw,30px);
+
+  font-weight: 700;
+
+  margin: 0 0 25px;
+
+}
+
+.silhouette {
+
+  height: 120px;
+
+  display: flex;
+
+  align-items: end;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  color: #43883a;
+
+}
+
+.silhouette svg {
+
+  width: 78px;
+
+  height: 92px;
+
+  fill: currentColor;
+
+}
+
+.footer-hills {
+
+  height: 35px;
+
+  background: #8fbd73;
+
+  margin: 0 -20px;
+
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+
+}
+
+.copyright {
+
+  padding: 18px;
+
+  color: #5d705c;
+
+  font-size: 12px;
+
+}
+
+/* タップした場所に現れる足跡 */
+
+.paw-effect {
+
+  position: fixed;
+
+  z-index: 9999;
+
+  width: 26px;
+
+  height: 26px;
+
+  pointer-events: none;
+
+  color: #b8d8a8;
+
+  opacity: 0;
+
+  transform: translate(-50%,-50%) scale(.55)
+
+             rotate(var(--rotation,-12deg));
+
+  animation: paw-pop 650ms ease-out forwards;
+
+}
+
+.paw-effect svg {
+
+  width: 100%;
+
+  height: 100%;
+
+  fill: currentColor;
+
+}
+
+@keyframes paw-pop {
+
+  0% {
+
+    opacity: 0;
+
+    transform: translate(-50%,-50%) scale(.45)
+
+               rotate(var(--rotation));
+
+  }
+
+  22% {
+
+    opacity: .68;
+
+    transform: translate(-50%,-58%) scale(1)
+
+               rotate(var(--rotation));
+
+  }
+
+  100% {
+
+    opacity: 0;
+
+    transform: translate(-50%,-72%) scale(.82)
+
+               rotate(var(--rotation));
+
+  }
+
+}
+
+/* スマートフォン対応 */
+
+@media(max-width:820px) {
+
+  .header { flex-wrap: wrap; }
+
+  .nav {
+
+    order: 3;
+
+    width: 100%;
+
+    justify-content: space-between;
+
+  }
+
+  .nav a { font-size: 13px; }
+
+  .hero { min-height: 430px; }
+
+  .categories { grid-template-columns: 1fr; }
+
+  .category { padding: 18px; }
+
+}
+
+@media(max-width:560px) {
+
+  .header { padding: 16px; }
+
+  .brand-paw { width: 32px; }
+
+  .brand-name { font-size: 22px; }
+
+  .hero {
+
+    min-height: 420px;
+
+    padding: 28px 22px;
+
+  }
+
+  .hero h1 { font-size: 35px; }
+
+  .hero p { font-size: 14px; }
+
+  .article-grid { grid-template-columns: 1fr; }
+
+  .article-card img { height: 210px; }
+
+  .category {
+
+    grid-template-columns: 54px 1fr auto;
+
+    gap: 12px;
+
+  }
+
+  .category-icon {
+
+    width: 54px;
+
+    height: 54px;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="header">
+
+  <a class="brand" href="#top">
+
+    <span class="brand-name">ひよりテラス</span>
+
+  </a>
+
+  <nav class="nav">
+
+    <a href="#travel">TRAVEL<span>おでかけ</span></a>
+
+    <a href="#salon">SALON<span>ペットサロン</span></a>
+
+    <a href="#media">MEDIA<span>読みもの</span></a>
+
+    <a href="#about">ABOUT<span>ひよりテラスについて</span></a>
+
+  </nav>
+
+  <div class="header-actions">
+
+    <button class="round-button" aria-label="検索">⌕</button>
+
+    <button class="menu-button" aria-label="メニュー">☰</button>
+
+  </div>
+
+</header>
+
+<main id="top">
+
+<section class="hero" id="about">
+
+  <div class="hero-content">
+
+    <h1>ペットと、<br>もっといい時間を。</h1>
+
+    <div class="accent"></div>
+
+    <p>
+
+      ひよりテラスは、<br>
+
+      ペットとのおでかけ・暮らし・ケアが<br>
+
+      もっと楽しくなる情報をお届けする<br>
+
+      ライフスタイルメディアです。
+
+    </p>
+
+  </div>
+
+</section>
+
+<section class="categories">
+
+<a class="category" id="travel" href="#articles">
+
+  <div class="category-icon">⌖</div>
+
+  <div>
+
+    <h2>TRAVEL<small>おでかけ</small></h2>
+
+    <p>ペットと行けるスポット・<br>カフェ・宿泊情報</p>
+
+  </div>
+
+  <span class="arrow">›</span>
+
+</a>
+
+<a class="category" id="salon" href="#articles">
+
+  <div class="category-icon">✂</div>
+
+  <div>
+
+    <h2>SALON<small>ペットサロン</small></h2>
+
+    <p>トリミング・ケア・<br>ペットサービス</p>
+
+  </div>
+
+  <span class="arrow">›</span>
+
+</a>
+
+<a class="category" id="media" href="#articles">
+
+  <div class="category-icon">▤</div>
+
+  <div>
+
+    <h2>MEDIA<small>読みもの</small></h2>
+
+    <p>ペットとの暮らしに役立つ<br>情報やコラム</p>
+
+  </div>
+
+  <span class="arrow">›</span>
+
+</a>
+
+</section>
+
+<section class="articles" id="articles">
+
+  <div class="section-head">
+
+    <h2>新着記事</h2>
+
+    <a class="more" href="#articles">もっと見る　›</a>
+
+  </div>
+
+  <div class="article-grid">
+
+    <article class="article-card">
+
+      <img src="https://images.unsplash.com/photo-144947585?auto=format&fit=crop&w=900&q=80" alt="テラス">
+
+      <span class="tag">おでかけ</span>
+
+      <h3>ペットと楽しむ<br>テラスカフェの選び方</h3>
+
+      <p class="date">2026.12.06</p>
+
+    </article>
+
+    <article class="article-card">
+
+      <img src="https://images.unsplash.com/photo-1552053086-5d6f6f9f8c5a?auto=format&fit=crop&w=900&q=80" alt="散歩を楽しむ犬">
+
+      <span class="tag">暮らし</span>
+
+      <h3>はじめてのおさんぽガイド</h3>
+
+      <p class="date">2026.12.03</p>
+
+    </article>
+
+    <article class="article-card">
+
+      <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=80" alt="ペットケア">
+
+      <span class="tag">ケア</span>
+
+      <h3>おうちでできる<br>かんたんケアのコツ</h3>
+
+      <p class="date">2026.11.30</p>
+
+    </article>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+
+  <p class="footer-message">ペットと暮らす毎日を、もっと豊かに。</p>
+
+  <div class="silhouette" aria-label="犬1匹と猫2匹">
+
+    <!-- 犬 -->
+
+    <svg viewBox="0 0 100 100">
+
+      <path d="M24 25c-10-7-18-2-17 10l5 18-3 13c-2 13 7 24 22 24h28c14 0 22-9 20-22l-3-16c5-9 4-20-3-25-8-5-16 0-20 8H38c-4-8-8-10-14-10Z"/>
+
+    </svg>
+
+    <!-- 猫 -->
+
+    <svg viewBox="0 0 100 100">
+
+      <path d="M15 35 15 8 35 25 50 20 65 25 85 8 85 35c8 12 10 25 7 38-5 19-21 27-42 27S13 92 8 73c-3-13-1-26 7-38Z"/>
+
+    </svg>
+
+    <!-- 猫 -->
+
+    <svg viewBox="0 0 100 100">
+
+      <path d="M15 35 15 8 35 25 50 20 65 25 85 8 85 35c8 12 10 25 7 38-5 19-21 27-42 27S13 92 8 73c-3-13-1-26 7-38Z"/>
+
+    </svg>
+
+  </div>
+
+  <div class="footer-hills"></div>
+
+  <div class="copyright">© HIYORI TERASU</div>
+
+</footer>
+
+<script>
+
+// 犬・猫の足跡SVG
+
+const dogPaw = `
+
+<svg viewBox="0 0 100 100">
+
+  <ellipse cx="50" cy="66" rx="28" ry="23"/>
+
+  <ellipse cx="22" cy="36" rx="13" ry="17" transform="rotate(-25 22 36)"/>
+
+  <ellipse cx="43" cy="22" rx="13" ry="17" transform="rotate(-8 43 22)"/>
+
+  <ellipse cx="65" cy="24" rx="13" ry="17" transform="rotate(12 65 24)"/>
+
+  <ellipse cx="82" cy="42" rx="13" ry="17" transform="rotate(28 82 42)"/>
+
+</svg>`;
+
+const catPaw = `
+
+<svg viewBox="0 0 100 100">
+
+  <ellipse cx="50" cy="67" rx="25" ry="22"/>
+
+  <ellipse cx="23" cy="39" rx="11" ry="15" transform="rotate(-22 23 39)"/>
+
+  <ellipse cx="43" cy="24" rx="11" ry="15" transform="rotate(-7 43 24)"/>
+
+  <ellipse cx="63" cy="25" rx="11" ry="15" transform="rotate(10 63 25)"/>
+
+  <ellipse cx="80" cy="42" rx="11" ry="15" transform="rotate(24 80 42)"/>
+
+</svg>`;
+
+// タップやクリック位置に足跡を表示
+
+document.addEventListener("pointerdown", event => {
+
+  // マウスの右クリックは除外
+
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+
+  const paw = document.createElement("span");
+
+  paw.className = "paw-effect";
+
+  // 犬と猫の足跡をランダム表示
+
+  paw.innerHTML = Math.random() < 0.5 ? dogPaw : catPaw;
+
+  // タップされた位置に配置
+
+  paw.style.left = event.clientX + "px";
+
+  paw.style.top = event.clientY + "px";
+
+  // 少しだけ角度をランダムに変更
+
+  paw.style.setProperty(
+
+    "--rotation",
+
+    (Math.random() * 36 - 18) + "deg"
+
+  );
+
+  // サイズも微妙に変える
+
+  paw.style.width = (20 + Math.random() * 8) + "px";
+
+  paw.style.height = paw.style.width;
+
+  document.body.appendChild(paw);
+
+  // 700ミリ秒後に削除
+
+  setTimeout(() => paw.remove(), 700);
+
+}, { passive: true });
+
+</script>
+
+</body>
+
+</html>
